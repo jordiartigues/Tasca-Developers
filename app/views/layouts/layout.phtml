@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 	<meta charset="UTF-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>TO-DO Corcho</title>
+	<link rel="stylesheet" href="<?= $this->baseUrl() ?>/stylesheets/tailwind.css">
 </head>
-<body>
-	<?php echo $this->content(); ?>
+<body class="corcho min-h-screen px-6 pb-20 pt-6 font-['Courier_New',monospace] text-[#2b3a42]">
+
+	<header class="mb-12">
+		<p class="mb-3 inline-block rounded bg-white/35 px-2 py-0.5 text-xs tracking-wide">Creada por: <strong>Jordi</strong></p>
+
+		<nav aria-label="Categorías">
+			<ul class="flex flex-wrap items-center gap-3">
+				<li class="chip bg-[rgba(150,222,160,.6)]">Salud</li>
+				<li class="chip bg-[rgba(248,150,160,.6)]">Finanzas</li>
+				<li class="chip bg-[rgba(185,155,245,.6)]">Estudios</li>
+				<li class="chip bg-[rgba(120,180,250,.6)]">Trabajo</li>
+				<li class="chip bg-[rgba(255,236,130,.6)]">Ocio</li>
+				<li class="chip bg-[rgba(255,185,110,.6)]">Hogar</li>
+				<li class="chip bg-[rgba(195,195,200,.6)]">Sin categoría</li>
+			</ul>
+		</nav>
+	</header>
+
+	<?= $this->content() ?>
 </body>
 </html>
