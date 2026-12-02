@@ -5,7 +5,20 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>TO-DO Corcho</title>
-	<link rel="stylesheet" href="<?= $this->baseUrl() ?>/stylesheets/tailwind.css">
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style type="text/tailwindcss">
+		@layer components {
+			.corcho {
+				background-color: #c58a4c;
+				background-image: url('<?= $this->baseUrl() ?>/images/corcho.jpg');
+				background-size: cover;
+				background-attachment: fixed;
+			}
+			.chip {
+				@apply rounded-full border-2 border-black/20 px-4 py-1 text-sm shadow-[1px_2px_4px_rgba(0,0,0,.3)];
+			}
+		}
+	</style>
 </head>
 <body class="corcho min-h-screen px-6 pb-20 pt-6 font-['Courier_New',monospace] text-[#2b3a42]">
 
