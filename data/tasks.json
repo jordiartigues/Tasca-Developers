@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "titulo": "Diseñar el MER",
+        "descripcion": "Usuario, tarea y categoría",
+        "estado": "acabada",
+        "hora_inicio": "2026-11-24T09:00",
+        "hora_fin": "2026-11-24T11:30",
+        "usuario_id": 1,
+        "categoria_id": 1
+    },
+    {
+        "id": 2,
+        "titulo": "Maquetar vistas con Tailwind",
+        "descripcion": "",
+        "estado": "pendiente",
+        "hora_inicio": "2026-11-25T10:00",
+        "hora_fin": "",
+        "usuario_id": 2,
+        "categoria_id": 1
+    }
+]

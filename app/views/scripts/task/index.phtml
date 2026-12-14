@@ -1,0 +1,36 @@
+<?php $tasks = $this->tasks; ?>
+
+<h1><?php echo $this->title; ?></h1>
+
+<?php if (count($tasks) == 0) { ?>
+	<p>No hay tareas todavía.</p>
+<?php } else { ?>
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Título</th>
+				<th>Descripción</th>
+				<th>Estado</th>
+				<th>Inicio</th>
+				<th>Fin</th>
+				<th>Usuario</th>
+				<th>Categoría</th>
+			</tr>
+		</thead>
+		<tbody>
+			<?php foreach ($tasks as $task) { ?>
+				<tr>
+					<td><?php echo $task->id; ?></td>
+					<td><?php echo htmlspecialchars((string) $task->titulo); ?></td>
+					<td><?php echo htmlspecialchars((string) $task->descripcion); ?></td>
+					<td><?php echo $task->estado; ?></td>
+					<td><?php echo str_replace('T', ' ', (string) $task->hora_inicio); ?></td>
+					<td><?php echo str_replace('T', ' ', (string) $task->hora_fin); ?></td>
+					<td><?php echo $task->usuario_id; ?></td>
+					<td><?php echo $task->categoria_id; ?></td>
+				</tr>
+			<?php } ?>
+		</tbody>
+	</table>
+<?php } ?>
