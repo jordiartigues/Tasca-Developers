@@ -1,0 +1,20 @@
+<h1>Registrar usuario</h1>
+
+<form action="<?php echo $this->baseUrl(); ?>/users/create" method="post">
+    <p>
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" name="name" required>
+    </p>
+
+    <p>
+        <label for="surname">Apellido:</label>
+        <input type="text" id="surname" name="surname" required>
+    </p>
+
+    <p>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </p>
+
+    <button type="submit">Guardar usuario</button>
+</form>
