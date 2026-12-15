@@ -15,4 +15,25 @@ class UserModel extends Model
         return json_decode($json, true);
     }
 
+    public function create($name, $surname, $email)
+    {
+        $users = $this->fetchAll();
+
+        $id = 1;
+        foreach ($users as $user) {
+            if ($user['id'] >= $id) {
+                $id = $user['id'] + 1;
+            }
+        }
+
+        $users[] = array(
+            'id' => $id,
+            'name' => $name,
+            'surname' => $surname,
+            'email' => $email
+        );
+
+        $json = json_encode($users, JSON_PRETTY_PRINT);
+        file_put_contents($this->file, $json);
+    }
 }
