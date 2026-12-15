@@ -1,7 +1,7 @@
 <?php $tasks = $this->tasks; ?>
 
 <h1><?php echo $this->title; ?></h1>
-
+<a href="<?php echo $this->baseUrl(); ?>/tasks/create">Nueva tarea</a>
 <?php if (count($tasks) == 0) { ?>
 	<p>No hay tareas todavía.</p>
 <?php } else { ?>
