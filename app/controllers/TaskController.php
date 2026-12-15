@@ -10,4 +10,27 @@ class TaskController extends ApplicationController
 		$this->view->tasks = $task->fetchAll();
     }
 
+		public function createAction()
+	{
+		$this->view->title = 'Nueva tarea';
+	}
+
+	public function storeAction()
+	{
+		
+		$task = new TaskModel();
+		$task->save(array(
+			'titulo'       => $this->_getParam('titulo', ''),
+			'descripcion'  => $this->_getParam('descripcion', ''),
+			'estado'       => $this->_getParam('estado', 'pendiente'),
+			'hora_inicio'  => $this->_getParam('hora_inicio', ''),
+			'hora_fin'     => $this->_getParam('hora_fin', ''),
+			'usuario_id'   => 1,
+			'categoria_id' => 1
+		));
+
+		header('Location: ' . $this->_baseUrl() . '/tasks');
+		exit;
+	}
+
 }
