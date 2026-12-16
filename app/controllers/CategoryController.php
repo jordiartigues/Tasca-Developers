@@ -26,4 +26,30 @@ class CategoryController extends ApplicationController
 
         $this->view->category = $categoryModel->getById($id);
     }
+
+    public function editAction()
+    {
+        $categoryModel = new CategoryModel();
+        $id = $this->_getParam('id');
+
+        $this->view->category = $categoryModel->getById($id);
+    }
+
+    public function updateAction()
+    {
+        if (!$this->getRequest()->isPost()) {
+            header('Location: ' . $this->_baseUrl() . '/categories');
+            exit;
+        }
+
+        $categoryModel = new CategoryModel();
+
+        $categoryModel->update(
+            $this->_getParam('id'),
+            $this->_getParam('nombre')
+        );
+
+        header('Location: ' . $this->_baseUrl() . '/categories');
+        exit;
+    }
 }
