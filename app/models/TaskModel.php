@@ -66,6 +66,23 @@ class TaskModel extends Model
 		return null;
 	}
 
+    public function updateById($id, $data = array())
+	{
+		$tasks = $this->readTasks();
+
+		foreach ($tasks as $task) {
+			if ($task->id == $id) {
+				$task->titulo      = $data['titulo'];
+				$task->descripcion = $data['descripcion'];
+				$task->estado      = $data['estado'];
+				$task->hora_inicio = $data['hora_inicio'];
+				$task->hora_fin    = $data['hora_fin'];
+			}
+		}
+
+		$this->writeTasks($tasks);
+	}
+
 
 
 }
