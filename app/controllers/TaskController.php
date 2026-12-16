@@ -43,4 +43,34 @@ class TaskController extends ApplicationController
 		$this->view->title = 'Detalle de la tarea';
 		$this->view->task = $found;
 	}
+
+	public function editAction()
+	{
+		$id = $this->_getParam('id');
+
+		$task = new TaskModel();
+		$found = $task->findById($id);
+
+		$this->view->title = 'Editar tarea';
+		$this->view->task = $found;
+	}
+
+	public function updateAction()
+	{
+		$id = $this->_getParam('id');
+
+		$task = new TaskModel();
+		$task->updateById($id, array(
+			'titulo'      => $this->_getParam('titulo', ''),
+			'descripcion' => $this->_getParam('descripcion', ''),
+			'estado'      => $this->_getParam('estado', 'pendiente'),
+			'hora_inicio' => $this->_getParam('hora_inicio', ''),
+			'hora_fin'    => $this->_getParam('hora_fin', '')
+		));
+
+		header('Location: ' . $this->_baseUrl() . '/tasks');
+		exit;
+	}
+
+
 }
