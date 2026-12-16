@@ -33,4 +33,14 @@ class TaskController extends ApplicationController
 		exit;
 	}
 
+		public function showAction()
+	{
+		$id = $this->_getParam('id');
+
+		$task = new TaskModel();
+		$found = $task->findById($id);
+
+		$this->view->title = 'Detalle de la tarea';
+		$this->view->task = $found;
+	}
 }
