@@ -23,30 +23,38 @@ class UserController extends ApplicationController
         }
     }
     public function editAction()
-{
-    $userModel = new UserModel();
-    $id = $this->_getParam('id');
+    {
+        $userModel = new UserModel();
+        $id = $this->_getParam('id');
 
-    $this->view->user = $userModel->getById($id);
-}
+        $this->view->user = $userModel->getById($id);
+    }
 
-public function updateAction()
-{
-    if (!$this->getRequest()->isPost()) {
+    public function updateAction()
+    {
+        if (!$this->getRequest()->isPost()) {
+            header('Location: ' . $this->_baseUrl() . '/users');
+            exit;
+        }
+
+        $userModel = new UserModel();
+
+        $userModel->update(
+            $this->_getParam('id'),
+            $this->_getParam('name'),
+            $this->_getParam('surname'),
+            $this->_getParam('email')
+        );
+
         header('Location: ' . $this->_baseUrl() . '/users');
         exit;
     }
 
-    $userModel = new UserModel();
+    public function showAction()
+    {
+        $userModel = new UserModel();
+        $id = $this->_getParam('id');
 
-    $userModel->update(
-        $this->_getParam('id'),
-        $this->_getParam('name'),
-        $this->_getParam('surname'),
-        $this->_getParam('email')
-    );
-
-    header('Location: ' . $this->_baseUrl() . '/users');
-    exit;
-}
+        $this->view->user = $userModel->getById($id);
+    }
 }
