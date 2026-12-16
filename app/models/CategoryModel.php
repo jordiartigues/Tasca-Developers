@@ -15,6 +15,19 @@ class CategoryModel extends Model
         return json_decode($json, true);
     }
 
+    public function getById($id)
+    {
+        $categories = $this->fetchAll();
+
+        foreach ($categories as $category) {
+            if ($category['id'] == $id) {
+                return $category;
+            }
+        }
+
+        return null;
+    }
+
     public function create($nombre)
     {
         $categories = $this->fetchAll();

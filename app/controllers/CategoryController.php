@@ -18,4 +18,12 @@ class CategoryController extends ApplicationController
             exit;
         }
     }
+
+    public function showAction()
+    {
+        $categoryModel = new CategoryModel();
+        $id = $this->_getParam('id');
+
+        $this->view->category = $categoryModel->getById($id);
+    }
 }
