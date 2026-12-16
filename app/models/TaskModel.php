@@ -53,6 +53,19 @@ class TaskModel extends Model
         $this->writeTasks($tasks);
     }
 
+    public function findById($id)
+	{
+		$tasks = $this->readTasks();
+
+		foreach ($tasks as $task) {
+			if ($task->id == $id) {
+				return $task;
+			}
+		}
+
+		return null;
+	}
+
 
 
 }
