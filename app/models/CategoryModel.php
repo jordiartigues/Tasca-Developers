@@ -14,4 +14,24 @@ class CategoryModel extends Model
         $json = file_get_contents($this->file);
         return json_decode($json, true);
     }
+
+    public function create($nombre)
+    {
+        $categories = $this->fetchAll();
+
+        $id = 1;
+        foreach ($categories as $category) {
+            if ($category['id'] >= $id) {
+                $id = $category['id'] + 1;
+            }
+        }
+
+        $categories[] = array(
+            'id' => $id,
+            'nombre' => $nombre
+        );
+
+        $json = json_encode($categories, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        file_put_contents($this->file, $json);
+    }
 }

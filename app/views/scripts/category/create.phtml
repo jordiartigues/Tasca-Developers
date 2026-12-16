@@ -1,0 +1,14 @@
+<h1>Nueva categoría</h1>
+
+<form action="<?php echo $this->baseUrl(); ?>/categories/create" method="post">
+    <p>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+    </p>
+
+    <button type="submit">Guardar categoría</button>
+</form>
+
+<p>
+    <a href="<?php echo $this->baseUrl(); ?>/categories">Volver al listado</a>
+</p>

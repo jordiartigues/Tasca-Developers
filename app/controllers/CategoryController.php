@@ -7,4 +7,15 @@ class CategoryController extends ApplicationController
         $category = new CategoryModel();
         $this->view->categories = $category->fetchAll();
     }
+
+    public function createAction()
+    {
+        if ($this->getRequest()->isPost()) {
+            $category = new CategoryModel();
+            $category->create($this->_getParam('nombre'));
+
+            header('Location: ' . $this->_baseUrl() . '/categories');
+            exit;
+        }
+    }
 }
