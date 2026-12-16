@@ -1,4 +1,9 @@
 <h1>Categorías</h1>
+<p>
+    <a href="<?php echo $this->baseUrl(); ?>/categories/create">
+        Nueva categoría
+    </a>
+</p>
 <?php if (count($this->categories) === 0): ?>
     <p>Aún no hay categorías.</p>
 <?php else: ?>
