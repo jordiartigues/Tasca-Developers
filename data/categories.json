@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "nombre": "Trabajo"
+    },
+    {
+        "id": 2,
+        "nombre": "Estudios"
+    },
+    {
+        "id": 3,
+        "nombre": "Salud"
+    },
+    {
+        "id": 4,
+        "nombre": "Finanzas"
+    },
+    {
+        "id": 5,
+        "nombre": "Ocio"
+    },
+    {
+        "id": 6,
+        "nombre": "Hogar"
+    }
+]
