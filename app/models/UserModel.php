@@ -68,4 +68,19 @@ class UserModel extends Model
 
         throw new Exception('No se encontró el usuario para actualizar.');
     }
+
+    public function delete($id)
+    {
+        $users = $this->fetchAll();
+        $usersRemaining = array();
+
+        foreach ($users as $user) {
+            if ($user['id'] != $id) {
+                $usersRemaining[] = $user;
+            }
+        }
+
+        $json = json_encode($usersRemaining, JSON_PRETTY_PRINT);
+        file_put_contents($this->file, $json);
+    }
 }

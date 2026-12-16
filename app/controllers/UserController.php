@@ -57,4 +57,15 @@ class UserController extends ApplicationController
 
         $this->view->user = $userModel->getById($id);
     }
+
+    public function deleteAction()
+    {
+        if ($this->getRequest()->isPost()) {
+            $userModel = new UserModel();
+            $userModel->delete($this->_getParam('id'));
+        }
+
+        header('Location: ' . $this->_baseUrl() . '/users');
+        exit;
+    }
 }
