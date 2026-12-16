@@ -19,6 +19,11 @@
                 <a href="<?php echo $this->baseUrl(); ?>/users/<?php echo $user['id']; ?>">
                     Ver detalle
                 </a>
+                <form
+                    action="<?php echo $this->baseUrl(); ?>/users/delete/<?php echo $user['id']; ?>"
+                    method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
             </li>
         <?php endforeach; ?>
     </ul>
