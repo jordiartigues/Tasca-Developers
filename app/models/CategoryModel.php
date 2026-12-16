@@ -47,4 +47,22 @@ class CategoryModel extends Model
         $json = json_encode($categories, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
         file_put_contents($this->file, $json);
     }
+
+    public function update($id, $nombre)
+    {
+        $categories = $this->fetchAll();
+
+        foreach ($categories as $index => $category) {
+            if ($category['id'] == $id) {
+                $categories[$index]['nombre'] = $nombre;
+
+                $json = json_encode($categories, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+                file_put_contents($this->file, $json);
+
+                return;
+            }
+        }
+
+        throw new Exception('No se encontró la categoría para actualizar.');
+    }
 }
