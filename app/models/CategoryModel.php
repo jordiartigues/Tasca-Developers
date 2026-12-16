@@ -65,4 +65,19 @@ class CategoryModel extends Model
 
         throw new Exception('No se encontró la categoría para actualizar.');
     }
+
+    public function delete($id)
+    {
+        $categories = $this->fetchAll();
+        $categoriesRemaining = array();
+
+        foreach ($categories as $category) {
+            if ($category['id'] != $id) {
+                $categoriesRemaining[] = $category;
+            }
+        }
+
+        $json = json_encode($categoriesRemaining, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        file_put_contents($this->file, $json);
+    }
 }
