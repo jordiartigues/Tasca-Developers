@@ -17,6 +17,11 @@
                 <a href="<?php echo $this->baseUrl(); ?>/categories/<?php echo $category['id']; ?>">
                     Ver detalle
                 </a>
+                <form
+                    action="<?php echo $this->baseUrl(); ?>/categories/delete/<?php echo $category['id']; ?>"
+                    method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
             </li>
         <?php endforeach; ?>
     </ul>

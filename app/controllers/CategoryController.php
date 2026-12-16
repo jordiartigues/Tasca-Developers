@@ -52,4 +52,15 @@ class CategoryController extends ApplicationController
         header('Location: ' . $this->_baseUrl() . '/categories');
         exit;
     }
+
+    public function deleteAction()
+    {
+        if ($this->getRequest()->isPost()) {
+            $categoryModel = new CategoryModel();
+            $categoryModel->delete($this->_getParam('id'));
+        }
+
+        header('Location: ' . $this->_baseUrl() . '/categories');
+        exit;
+    }
 }
