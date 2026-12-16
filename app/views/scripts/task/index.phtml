@@ -33,6 +33,11 @@
 					<td>
 						<a href="<?php echo $this->baseUrl(); ?>/tasks/show/<?php echo $task->id; ?>">Ver</a>
 						<a href="<?php echo $this->baseUrl(); ?>/tasks/edit/<?php echo $task->id; ?>">Editar</a>
+						<form action="<?php echo $this->baseUrl(); ?>/tasks/delete" method="post"
+							onsubmit="return confirm('¿Estás seguro de que quieres eliminar esta tarea?');">
+							<input type="hidden" name="id" value="<?php echo $task->id; ?>">
+							<button type="submit">Borrar</button>
+						</form>
 					</td>
 				</tr>
 			<?php } ?>

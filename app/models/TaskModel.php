@@ -83,6 +83,20 @@ class TaskModel extends Model
 		$this->writeTasks($tasks);
 	}
 
+    public function delete($id)
+	{
+		$tasks = $this->readTasks();
+		$tasksRemaining = array();
+
+		foreach ($tasks as $task) {
+			if ($task->id != $id) {
+				$tasksRemaining[] = $task;
+			}
+		}
+
+		$this->writeTasks($tasksRemaining);
+	}
+
 
 
 }

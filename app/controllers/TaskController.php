@@ -72,5 +72,16 @@ class TaskController extends ApplicationController
 		exit;
 	}
 
+	public function deleteAction()
+	{
+		$id = $this->_getParam('id');
+
+		$task = new TaskModel();
+		$task->delete($id);
+
+		header('Location: ' . $this->_baseUrl() . '/tasks');
+		exit;
+	}
+
 
 }
