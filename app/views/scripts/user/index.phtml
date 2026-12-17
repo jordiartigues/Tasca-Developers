@@ -19,6 +19,9 @@
                 <a href="<?php echo $this->baseUrl(); ?>/users/<?php echo $user['id']; ?>">
                     Ver detalle
                 </a>
+                <a href="<?php echo $this->baseUrl(); ?>/users/tasks/<?php echo $user['id']; ?>">
+                    Ver tareas asignadas
+                </a>
                 <form
                     action="<?php echo $this->baseUrl(); ?>/users/delete/<?php echo $user['id']; ?>"
                     method="post">

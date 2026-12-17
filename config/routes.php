@@ -29,6 +29,7 @@ $routes = array(
 	'/users/:id' => 'user#show',
 	'/users/update/:id' => 'user#update',
 	'/users/edit/:id' => 'user#edit',
-	'/users/delete/:id' => 'user#delete'
+	'/users/delete/:id' => 'user#delete',
+	'/users/tasks/:id' => 'user#tasks'
 
 );
