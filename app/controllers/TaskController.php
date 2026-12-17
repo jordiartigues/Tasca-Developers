@@ -5,35 +5,56 @@ class TaskController extends ApplicationController
 	public function indexAction()
 	{
 		$task = new TaskModel();
+		$user = new UserModel();
+		$category = new CategoryModel();
+
+		$userNames = array();
+		foreach ($user->fetchAll() as $u) {
+			$userNames[$u['id']] = $u['name'];
+		}
+
+		$categoryNames = array();
+		foreach ($category->fetchAll() as $c) {
+			$categoryNames[$c['id']] = $c['nombre'];
+		}
 
 		$this->view->title = 'Tareas';
 		$this->view->tasks = $task->fetchAll();
-    }
+		$this->view->userNames = $userNames;
+		$this->view->categoryNames = $categoryNames;
+	}
 
-		public function createAction()
+	public function createAction()
 	{
+
+		$user = new UserModel();
+		$category = new CategoryModel();
+
 		$this->view->title = 'Nueva tarea';
+		$this->view->users = $user->fetchAll();
+		$this->view->categories = $category->fetchAll();
+
 	}
 
 	public function storeAction()
 	{
-		
+
 		$task = new TaskModel();
 		$task->save(array(
-			'titulo'       => $this->_getParam('titulo', ''),
-			'descripcion'  => $this->_getParam('descripcion', ''),
-			'estado'       => $this->_getParam('estado', 'pendiente'),
-			'hora_inicio'  => $this->_getParam('hora_inicio', ''),
-			'hora_fin'     => $this->_getParam('hora_fin', ''),
-			'usuario_id'   => 1,
-			'categoria_id' => 1
+			'titulo' => $this->_getParam('titulo', ''),
+			'descripcion' => $this->_getParam('descripcion', ''),
+			'estado' => $this->_getParam('estado', 'pendiente'),
+			'hora_inicio' => $this->_getParam('hora_inicio', ''),
+			'hora_fin' => $this->_getParam('hora_fin', ''),
+			'usuario_id' => (int) $this->_getParam('usuario_id', 0),
+			'categoria_id' => (int) $this->_getParam('categoria_id', 0)
 		));
 
 		header('Location: ' . $this->_baseUrl() . '/tasks');
 		exit;
 	}
 
-		public function showAction()
+	public function showAction()
 	{
 		$id = $this->_getParam('id');
 
@@ -49,10 +70,14 @@ class TaskController extends ApplicationController
 		$id = $this->_getParam('id');
 
 		$task = new TaskModel();
+		$user = new UserModel();
+		$category = new CategoryModel();
 		$found = $task->findById($id);
 
 		$this->view->title = 'Editar tarea';
 		$this->view->task = $found;
+		$this->view->users = $user->fetchAll();
+		$this->view->categories = $category->fetchAll();
 	}
 
 	public function updateAction()
@@ -61,11 +86,13 @@ class TaskController extends ApplicationController
 
 		$task = new TaskModel();
 		$task->updateById($id, array(
-			'titulo'      => $this->_getParam('titulo', ''),
+			'titulo' => $this->_getParam('titulo', ''),
 			'descripcion' => $this->_getParam('descripcion', ''),
-			'estado'      => $this->_getParam('estado', 'pendiente'),
+			'estado' => $this->_getParam('estado', 'pendiente'),
 			'hora_inicio' => $this->_getParam('hora_inicio', ''),
-			'hora_fin'    => $this->_getParam('hora_fin', '')
+			'hora_fin' => $this->_getParam('hora_fin', ''),
+			'usuario_id' => (int) $this->_getParam('usuario_id', 0),
+			'categoria_id' => (int) $this->_getParam('categoria_id', 0)
 		));
 
 		header('Location: ' . $this->_baseUrl() . '/tasks');
