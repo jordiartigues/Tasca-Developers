@@ -68,4 +68,26 @@ class UserController extends ApplicationController
         header('Location: ' . $this->_baseUrl() . '/users');
         exit;
     }
+    public function tasksAction()
+    {
+        $id = $this->_getParam('id');
+
+        $userModel = new UserModel();
+        $user = $userModel->getById($id);
+        $this->view->user = $user;
+
+        $userTasks = array();
+
+        if ($user !== null) {
+            $taskModel = new TaskModel();
+
+            foreach ($taskModel->fetchAll() as $task) {
+                if ($task->usuario_id == $user['id']) {
+                    $userTasks[] = $task;
+                }
+            }
+        }
+
+        $this->view->tasks = $userTasks;
+    }
 }
