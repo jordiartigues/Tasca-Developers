@@ -1,4 +1,6 @@
 <?php $tasks = $this->tasks; ?>
+<?php $userNames = $this->userNames; ?>
+<?php $categoryNames = $this->categoryNames; ?>
 
 <h1><?php echo $this->title; ?></h1>
 <a href="<?php echo $this->baseUrl(); ?>/tasks/create">Nueva tarea</a>
@@ -28,8 +30,8 @@
 					<td><?php echo $task->estado; ?></td>
 					<td><?php echo str_replace('T', ' ', (string) $task->hora_inicio); ?></td>
 					<td><?php echo str_replace('T', ' ', (string) $task->hora_fin); ?></td>
-					<td><?php echo $task->usuario_id; ?></td>
-					<td><?php echo $task->categoria_id; ?></td>
+					<td><?php echo htmlspecialchars((string) $userNames[$task->usuario_id]) ?></td>
+					<td><?php echo htmlspecialchars((string) $categoryNames[$task->categoria_id]) ?></td>
 					<td>
 						<a href="<?php echo $this->baseUrl(); ?>/tasks/show/<?php echo $task->id; ?>">Ver</a>
 						<a href="<?php echo $this->baseUrl(); ?>/tasks/edit/<?php echo $task->id; ?>">Editar</a>

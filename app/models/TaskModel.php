@@ -54,48 +54,50 @@ class TaskModel extends Model
     }
 
     public function findById($id)
-	{
-		$tasks = $this->readTasks();
+    {
+        $tasks = $this->readTasks();
 
-		foreach ($tasks as $task) {
-			if ($task->id == $id) {
-				return $task;
-			}
-		}
+        foreach ($tasks as $task) {
+            if ($task->id == $id) {
+                return $task;
+            }
+        }
 
-		return null;
-	}
+        return null;
+    }
 
     public function updateById($id, $data = array())
-	{
-		$tasks = $this->readTasks();
+    {
+        $tasks = $this->readTasks();
 
-		foreach ($tasks as $task) {
-			if ($task->id == $id) {
-				$task->titulo      = $data['titulo'];
-				$task->descripcion = $data['descripcion'];
-				$task->estado      = $data['estado'];
-				$task->hora_inicio = $data['hora_inicio'];
-				$task->hora_fin    = $data['hora_fin'];
-			}
-		}
+        foreach ($tasks as $task) {
+            if ($task->id == $id) {
+                $task->titulo = $data['titulo'];
+                $task->descripcion = $data['descripcion'];
+                $task->estado = $data['estado'];
+                $task->hora_inicio = $data['hora_inicio'];
+                $task->hora_fin = $data['hora_fin'];
+                $task->usuario_id = $data['usuario_id'];
+                $task->categoria_id = $data['categoria_id'];
+            }
+        }
 
-		$this->writeTasks($tasks);
-	}
+        $this->writeTasks($tasks);
+    }
 
     public function delete($id)
-	{
-		$tasks = $this->readTasks();
-		$tasksRemaining = array();
+    {
+        $tasks = $this->readTasks();
+        $tasksRemaining = array();
 
-		foreach ($tasks as $task) {
-			if ($task->id != $id) {
-				$tasksRemaining[] = $task;
-			}
-		}
+        foreach ($tasks as $task) {
+            if ($task->id != $id) {
+                $tasksRemaining[] = $task;
+            }
+        }
 
-		$this->writeTasks($tasksRemaining);
-	}
+        $this->writeTasks($tasksRemaining);
+    }
 
 
 
