@@ -59,10 +59,29 @@ class TaskController extends ApplicationController
 		$id = $this->_getParam('id');
 
 		$task = new TaskModel();
+		$user = new UserModel();
+		$category = new CategoryModel();
+
 		$found = $task->findById($id);
+
+		$userName = 'Sin usuario';
+		foreach ($user->fetchAll() as $u) {
+			if ($u['id'] == $found->usuario_id) {
+				$userName = $u['name'];
+			}
+		}
+
+		$categoryName = 'Sin categoría';
+		foreach ($category->fetchAll() as $c) {
+			if ($c['id'] == $found->categoria_id) {
+				$categoryName = $c['nombre'];
+			}
+		}
 
 		$this->view->title = 'Detalle de la tarea';
 		$this->view->task = $found;
+		$this->view->userName = $userName;
+		$this->view->categoryName = $categoryName;
 	}
 
 	public function editAction()
