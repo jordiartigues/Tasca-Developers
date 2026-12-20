@@ -1,14 +1,15 @@
 <?php $task = $this->task; ?>
+<?php $userName = $this->userName; ?>
+<?php $categoryName = $this->categoryName; ?>
 
 <h1><?php echo $this->title; ?></h1>
 
-<p><strong>ID:</strong> <?php echo $task->id; ?></p>
 <p><strong>Título:</strong> <?php echo htmlspecialchars((string) $task->titulo); ?></p>
 <p><strong>Descripción:</strong> <?php echo htmlspecialchars((string) $task->descripcion); ?></p>
 <p><strong>Estado:</strong> <?php echo $task->estado; ?></p>
 <p><strong>Inicio:</strong> <?php echo str_replace('T', ' ', (string) $task->hora_inicio); ?></p>
 <p><strong>Fin:</strong> <?php echo str_replace('T', ' ', (string) $task->hora_fin); ?></p>
-<p><strong>Usuario:</strong> <?php echo $task->usuario_id; ?></p>
-<p><strong>Categoría:</strong> <?php echo $task->categoria_id; ?></p>
+<p><strong>Usuario:</strong> <?php echo htmlspecialchars((string) $userName); ?></p>
+<p><strong>Categoría:</strong> <?php echo htmlspecialchars((string) $categoryName); ?></p>
 
 <a href="<?php echo $this->baseUrl(); ?>/tasks">Volver a la lista</a>
