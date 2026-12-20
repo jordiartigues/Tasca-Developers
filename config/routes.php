@@ -10,6 +10,7 @@
  * '/calendar' => 'calendar#index'
  */
 $routes = array(
+	'/' => 'task#index',
 	'/test' => 'test#index',
 	'/tasks' => 'task#index',
 	'/tasks/create' => 'task#create',
