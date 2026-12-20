@@ -1,11 +1,47 @@
+<?php
+$uri = $_SERVER['REQUEST_URI'];
+$activa = 'tasks';
+if (strpos($uri, '/users') !== false) {
+	$activa = 'users';
+}
+if (strpos($uri, '/categories') !== false) {
+	$activa = 'categories';
+}
+$claseActiva = 'px-4 py-2 rounded-md text-sm font-semibold bg-white text-gray-900 shadow-sm';
+$claseNormal = 'px-4 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900';
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>To-Do</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;500;600;700&display=swap">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	<style type="text/tailwindcss">
+		@theme {
+			--font-sans: "Nunito", system-ui, sans-serif;
+			--font-mano: "Gochi Hand", cursive;
+			--color-corcho: #C58A4C;
+		}
+	</style>
 </head>
-<body>
-	<?php echo $this->content(); ?>
+<body class="min-h-screen bg-corcho font-sans text-gray-900" style="background-image: url('<?php echo $this->baseUrl(); ?>/images/corcho.jpg'); background-repeat: repeat; background-size: 840px auto;">
+	<header class="sticky top-0 z-10 bg-gray-900 shadow-md">
+		<nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+			<a href="<?php echo $this->baseUrl(); ?>/" class="flex items-center gap-2 text-xl font-bold text-white">
+				<span class="grid place-items-center w-7 h-7 rounded-lg bg-white text-gray-900 text-base">✓</span>
+				To-Do
+			</a>
+			<div class="flex gap-1 p-1 rounded-lg bg-gray-200">
+				<a href="<?php echo $this->baseUrl(); ?>/tasks" class="<?php echo $activa == 'tasks' ? $claseActiva : $claseNormal; ?>">Tareas</a>
+				<a href="<?php echo $this->baseUrl(); ?>/users" class="<?php echo $activa == 'users' ? $claseActiva : $claseNormal; ?>">Usuarios</a>
+				<a href="<?php echo $this->baseUrl(); ?>/categories" class="<?php echo $activa == 'categories' ? $claseActiva : $claseNormal; ?>">Categorías</a>
+			</div>
+		</nav>
+	</header>
+	<main class="max-w-6xl mx-auto px-6 py-10">
+		<?php echo $this->content(); ?>
+	</main>
 </body>
 </html>
