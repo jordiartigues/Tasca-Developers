@@ -1,48 +1,78 @@
 <?php $tasks = $this->tasks; ?>
 <?php $userNames = $this->userNames; ?>
 <?php $categoryNames = $this->categoryNames; ?>
+<?php $categoryColors = $this->categoryColors; ?>
 
-<h1><?php echo $this->title; ?></h1>
-<a href="<?php echo $this->baseUrl(); ?>/tasks/create">Nueva tarea</a>
+<?php
+$estados = array(
+	'pendiente' => array('texto' => 'Pendiente', 'color' => 'bg-red-600'),
+	'en_ejecucion' => array('texto' => 'En ejecución', 'color' => 'bg-blue-600'),
+	'acabada' => array('texto' => 'Acabada', 'color' => 'bg-green-600')
+);
+?>
+
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+	<h1 class="text-4xl font-bold text-white drop-shadow-md"><?php echo $this->title; ?></h1>
+	<a href="<?php echo $this->baseUrl(); ?>/tasks/create"
+		class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-gray-900 text-white text-sm font-semibold hover:opacity-80">+
+		Nueva tarea</a>
+</div>
+
 <?php if (count($tasks) == 0) { ?>
-	<p>No hay tareas todavía.</p>
+	<p class="text-white drop-shadow-md">No hay tareas todavía.</p>
 <?php } else { ?>
-	<table border="1">
-		<thead>
-			<tr>
-				<th>ID</th>
-				<th>Título</th>
-				<th>Descripción</th>
-				<th>Estado</th>
-				<th>Inicio</th>
-				<th>Fin</th>
-				<th>Usuario</th>
-				<th>Categoría</th>
-				<th>Acciones</th>
-			</tr>
-		</thead>
-		<tbody>
-			<?php foreach ($tasks as $task) { ?>
-				<tr>
-					<td><?php echo $task->id; ?></td>
-					<td><?php echo htmlspecialchars((string) $task->titulo); ?></td>
-					<td><?php echo htmlspecialchars((string) $task->descripcion); ?></td>
-					<td><?php echo $task->estado; ?></td>
-					<td><?php echo str_replace('T', ' ', (string) $task->hora_inicio); ?></td>
-					<td><?php echo str_replace('T', ' ', (string) $task->hora_fin); ?></td>
-					<td><?php echo htmlspecialchars((string) $userNames[$task->usuario_id]) ?></td>
-					<td><?php echo htmlspecialchars((string) $categoryNames[$task->categoria_id]) ?></td>
-					<td>
-						<a href="<?php echo $this->baseUrl(); ?>/tasks/show/<?php echo $task->id; ?>">Ver</a>
-						<a href="<?php echo $this->baseUrl(); ?>/tasks/edit/<?php echo $task->id; ?>">Editar</a>
-						<form action="<?php echo $this->baseUrl(); ?>/tasks/delete" method="post"
-							onsubmit="return confirm('¿Estás seguro de que quieres eliminar esta tarea?');">
-							<input type="hidden" name="id" value="<?php echo $task->id; ?>">
-							<button type="submit">Borrar</button>
-						</form>
-					</td>
-				</tr>
-			<?php } ?>
-		</tbody>
-	</table>
+	<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		<?php foreach ($tasks as $task) { ?>
+			<?php
+			$estado = $estados['pendiente'];
+			if (isset($estados[$task->estado])) {
+				$estado = $estados[$task->estado];
+			}
+			?>
+			<?php
+			$categoryName = 'Sin categoría';
+			$categoryColor = '#e5e7eb';
+			if (isset($categoryNames[$task->categoria_id])) {
+				$categoryName = $categoryNames[$task->categoria_id];
+				$categoryColor = $categoryColors[$task->categoria_id];
+			}
+			?>
+			<article class="relative bg-white rounded-md p-5 pt-7 shadow-lg">
+				<h2 class="text-xl font-bold"><?php echo htmlspecialchars((string) $task->titulo); ?></h2>
+				<img src="<?php echo $this->baseUrl(); ?>/images/chincheta.png" alt=""
+					class="absolute -top-5 left-1/2 -translate-x-1/2 w-9">
+				<p class="mt-1 text-sm text-gray-600"><?php echo htmlspecialchars((string) $task->descripcion); ?></p>
+
+				<div class="mt-3">
+					<span
+						class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-900">
+						<span class="w-2 h-2 rounded-full <?php echo $estado['color']; ?>"></span>
+						<?php echo $estado['texto']; ?>
+					</span>
+				</div>
+				<p class="text-sm">Usuario:
+					<?php echo isset($userNames[$task->usuario_id]) ? htmlspecialchars((string) $userNames[$task->usuario_id]) : 'Sin usuario'; ?>
+				</p>
+				<div class="mt-2">
+					<span
+						class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-900">
+						<span class="w-2.5 h-2.5 rounded-full" style="background: <?php echo $categoryColor; ?>"></span>
+						<?php echo htmlspecialchars((string) $categoryName); ?>
+					</span>
+				</div>
+
+				<div class="flex items-center gap-4 mt-4">
+					<a href="<?php echo $this->baseUrl(); ?>/tasks/show/<?php echo $task->id; ?>"
+						class="text-sm font-medium text-gray-600 hover:text-gray-900">Ver</a>
+					<a href="<?php echo $this->baseUrl(); ?>/tasks/edit/<?php echo $task->id; ?>"
+						class="text-sm font-medium text-gray-600 hover:text-gray-900">Editar</a>
+					<form action="<?php echo $this->baseUrl(); ?>/tasks/delete" method="post" class="ml-auto"
+						onsubmit="return confirm('¿Estás seguro de que quieres eliminar esta tarea?');">
+						<input type="hidden" name="id" value="<?php echo $task->id; ?>">
+						<button type="submit" class="text-sm font-medium text-red-600 hover:underline">Eliminar</button>
+					</form>
+				</div>
+			</article>
+		<?php } ?>
+	</div>
 <?php } ?>

@@ -14,14 +14,20 @@ class TaskController extends ApplicationController
 		}
 
 		$categoryNames = array();
+		$categoryColors = array();
 		foreach ($category->fetchAll() as $c) {
 			$categoryNames[$c['id']] = $c['nombre'];
+			$categoryColors[$c['id']] = '#e5e7eb';
+			if (isset($c['color'])) {
+				$categoryColors[$c['id']] = $c['color'];
+			}
 		}
 
 		$this->view->title = 'Tareas';
 		$this->view->tasks = $task->fetchAll();
 		$this->view->userNames = $userNames;
 		$this->view->categoryNames = $categoryNames;
+		$this->view->categoryColors = $categoryColors;
 	}
 
 	public function createAction()
