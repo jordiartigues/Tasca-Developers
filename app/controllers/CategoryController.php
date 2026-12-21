@@ -10,13 +10,19 @@ class CategoryController extends ApplicationController
 
     public function createAction()
     {
+        $category = new CategoryModel();
+
         if ($this->getRequest()->isPost()) {
-            $category = new CategoryModel();
-            $category->create($this->_getParam('nombre'));
+            $category->create(
+                $this->_getParam('nombre'),
+                $this->_getParam('color')
+            );
 
             header('Location: ' . $this->_baseUrl() . '/categories');
             exit;
         }
+
+        $this->view->colors = $category->colors();
     }
 
     public function showAction()
@@ -33,6 +39,7 @@ class CategoryController extends ApplicationController
         $id = $this->_getParam('id');
 
         $this->view->category = $categoryModel->getById($id);
+        $this->view->colors = $categoryModel->colors();
     }
 
     public function updateAction()
@@ -46,7 +53,8 @@ class CategoryController extends ApplicationController
 
         $categoryModel->update(
             $this->_getParam('id'),
-            $this->_getParam('nombre')
+            $this->_getParam('nombre'),
+            $this->_getParam('color')
         );
 
         header('Location: ' . $this->_baseUrl() . '/categories');
