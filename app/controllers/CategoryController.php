@@ -5,7 +5,19 @@ class CategoryController extends ApplicationController
     public function indexAction()
     {
         $category = new CategoryModel();
+        $task = new TaskModel();
+
+        $totals = array();
+        foreach ($task->fetchAll() as $t) {
+            if (isset($totals[$t->categoria_id])) {
+                $totals[$t->categoria_id]++;
+            } else {
+                $totals[$t->categoria_id] = 1;
+            }
+        }
+
         $this->view->categories = $category->fetchAll();
+        $this->view->totals = $totals;
     }
 
     public function createAction()
