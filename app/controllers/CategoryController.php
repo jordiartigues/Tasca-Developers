@@ -40,9 +40,25 @@ class CategoryController extends ApplicationController
     public function showAction()
     {
         $categoryModel = new CategoryModel();
+        $taskModel = new TaskModel();
+        $userModel = new UserModel();
         $id = $this->_getParam('id');
 
+        $userNames = array();
+        foreach ($userModel->fetchAll() as $u) {
+            $userNames[$u['id']] = $u['name'] . ' ' . $u['surname'];
+        }
+
+        $categoryTasks = array();
+        foreach ($taskModel->fetchAll() as $task) {
+            if ($task->categoria_id == $id) {
+                $categoryTasks[] = $task;
+            }
+        }
+
         $this->view->category = $categoryModel->getById($id);
+        $this->view->tasks = $categoryTasks;
+        $this->view->userNames = $userNames;
     }
 
     public function editAction()
