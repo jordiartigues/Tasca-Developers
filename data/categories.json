@@ -1,26 +1,32 @@
 [
     {
         "id": 1,
-        "nombre": "Trabajo"
+        "nombre": "Trabajo",
+        "color": "#A5C8F5"
     },
     {
         "id": 2,
-        "nombre": "Estudios"
+        "nombre": "Estudios",
+        "color": "#CDBDF7"
     },
     {
         "id": 3,
-        "nombre": "Salud"
+        "nombre": "Salud",
+        "color": "#A8E2B8"
     },
     {
         "id": 4,
-        "nombre": "Finanzas"
+        "nombre": "Finanzas",
+        "color": "#F9C89B"
     },
     {
         "id": 5,
-        "nombre": "Ocio"
+        "nombre": "Ocio",
+        "color": "#F5B5D2"
     },
     {
         "id": 6,
-        "nombre": "Hogar"
+        "nombre": "Hogar",
+        "color": "#9ADDD3"
     }
 ]
