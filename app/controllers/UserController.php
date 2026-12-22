@@ -55,24 +55,6 @@ class UserController extends ApplicationController
         $userModel = new UserModel();
         $id = $this->_getParam('id');
 
-        $this->view->user = $userModel->getById($id);
-    }
-
-    public function deleteAction()
-    {
-        if ($this->getRequest()->isPost()) {
-            $userModel = new UserModel();
-            $userModel->delete($this->_getParam('id'));
-        }
-
-        header('Location: ' . $this->_baseUrl() . '/users');
-        exit;
-    }
-    public function tasksAction()
-    {
-        $id = $this->_getParam('id');
-
-        $userModel = new UserModel();
         $user = $userModel->getById($id);
         $this->view->user = $user;
 
@@ -89,5 +71,16 @@ class UserController extends ApplicationController
         }
 
         $this->view->tasks = $userTasks;
+    }
+
+    public function deleteAction()
+    {
+        if ($this->getRequest()->isPost()) {
+            $userModel = new UserModel();
+            $userModel->delete($this->_getParam('id'));
+        }
+
+        header('Location: ' . $this->_baseUrl() . '/users');
+        exit;
     }
 }
