@@ -15,6 +15,18 @@ class CategoryModel extends Model
         return json_decode($json, true);
     }
 
+    public function colors()
+    {
+        return array(
+            '#A5C8F5' => 'Azul',
+            '#CDBDF7' => 'Lila',
+            '#A8E2B8' => 'Verde',
+            '#F9C89B' => 'Melocotón',
+            '#9ADDD3' => 'Turquesa',
+            '#F5B5D2' => 'Rosa'
+        );
+    }
+
     public function getById($id)
     {
         $categories = $this->fetchAll();
@@ -28,7 +40,7 @@ class CategoryModel extends Model
         return null;
     }
 
-    public function create($nombre)
+    public function create($nombre, $color)
     {
         $categories = $this->fetchAll();
 
@@ -41,20 +53,22 @@ class CategoryModel extends Model
 
         $categories[] = array(
             'id' => $id,
-            'nombre' => $nombre
+            'nombre' => $nombre,
+            'color' => $color
         );
 
         $json = json_encode($categories, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
         file_put_contents($this->file, $json);
     }
 
-    public function update($id, $nombre)
+    public function update($id, $nombre, $color)
     {
         $categories = $this->fetchAll();
 
         foreach ($categories as $index => $category) {
             if ($category['id'] == $id) {
                 $categories[$index]['nombre'] = $nombre;
+                $categories[$index]['color'] = $color;
 
                 $json = json_encode($categories, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
                 file_put_contents($this->file, $json);

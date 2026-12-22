@@ -1,14 +1,65 @@
-<h1>Detalle de la categoría</h1>
+<?php
+$category = $this->category;
+$tasks = $this->tasks;
+$userNames = $this->userNames;
+$estados = array(
+    'pendiente' => array('texto' => 'Pendiente', 'color' => 'bg-red-600'),
+    'en_ejecucion' => array('texto' => 'En ejecución', 'color' => 'bg-blue-600'),
+    'acabada' => array('texto' => 'Acabada', 'color' => 'bg-green-600')
+);
+?>
 
-<?php if ($this->category === null): ?>
-    <p>No se encontró esa categoría.</p>
+<a href="<?php echo $this->baseUrl(); ?>/categories" class="inline-flex items-center gap-1.5 mb-3 px-3 py-1.5 rounded-full bg-white text-xs font-semibold text-gray-900 shadow hover:opacity-80">‹ Volver a categorías</a>
+<h1 class="mb-6 text-4xl font-bold text-white drop-shadow-md">Detalle de la categoría</h1>
+
+<?php if ($category === null): ?>
+    <p class="bg-white rounded-2xl shadow-md p-7 max-w-3xl text-sm text-gray-600">No se encontró esa categoría.</p>
 <?php else: ?>
-    <p>
-        Nombre:
-        <?= htmlspecialchars($this->category['nombre'], ENT_QUOTES, 'UTF-8') ?>
-    </p>
-<?php endif; ?>
+    <div class="bg-white rounded-2xl shadow-md p-7 max-w-3xl">
+        <div class="flex items-center gap-4">
+            <span class="w-14 h-14 rounded-full" style="background: <?= htmlspecialchars($category['color'], ENT_QUOTES, 'UTF-8') ?>"></span>
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900"><?= htmlspecialchars($category['nombre'], ENT_QUOTES, 'UTF-8') ?></h2>
+                <p class="text-sm text-gray-600">
+                    <?php if (count($tasks) === 1): ?>
+                        1 tarea
+                    <?php else: ?>
+                        <?php echo count($tasks); ?> tareas
+                    <?php endif; ?>
+                </p>
+            </div>
+        </div>
 
-<p>
-    <a href="<?php echo $this->baseUrl(); ?>/categories">Volver al listado</a>
-</p>
+        <h3 class="mt-7 mb-2 text-xs font-bold uppercase tracking-wider text-gray-600">Tareas de esta categoría</h3>
+
+        <?php if (count($tasks) === 0): ?>
+            <p class="py-3 border-t border-gray-200 text-sm text-gray-600">Esta categoría no tiene tareas.</p>
+        <?php else: ?>
+            <ul class="border-t border-gray-200">
+                <?php foreach ($tasks as $task): ?>
+                    <?php $estado = $estados[$task->estado]; ?>
+                    <li class="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-gray-200">
+                        <a href="<?php echo $this->baseUrl(); ?>/tasks/show/<?php echo $task->id; ?>" class="text-sm text-gray-900 hover:underline"><?= htmlspecialchars((string) $task->titulo, ENT_QUOTES, 'UTF-8') ?></a>
+                        <div class="flex gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-900">
+                                <span class="w-2 h-2 rounded-full <?php echo $estado['color']; ?>"></span> <?php echo $estado['texto']; ?>
+                            </span>
+                            <?php if (isset($userNames[$task->usuario_id])): ?>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-900">
+                                    <?= htmlspecialchars($userNames[$task->usuario_id], ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                            <?php endif; ?>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+
+        <div class="flex items-center justify-between mt-6">
+            <a href="<?php echo $this->baseUrl(); ?>/categories/edit/<?php echo $category['id']; ?>" class="inline-flex items-center h-11 px-5 rounded-lg bg-gray-900 text-white text-sm font-semibold hover:opacity-80">Editar categoría</a>
+            <form action="<?php echo $this->baseUrl(); ?>/categories/delete/<?php echo $category['id']; ?>" method="post">
+                <button type="submit" class="text-sm font-medium text-red-600 hover:underline">Eliminar</button>
+            </form>
+        </div>
+    </div>
+<?php endif; ?>
