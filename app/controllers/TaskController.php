@@ -10,7 +10,7 @@ class TaskController extends ApplicationController
 
 		$userNames = array();
 		foreach ($user->fetchAll() as $u) {
-			$userNames[$u['id']] = $u['name'];
+			$userNames[$u['id']] = $u['name'] . ' ' . $u['surname'];
 		}
 
 		$categoryNames = array();
@@ -73,7 +73,7 @@ class TaskController extends ApplicationController
 		$userName = 'Sin usuario';
 		foreach ($user->fetchAll() as $u) {
 			if ($u['id'] == $found->usuario_id) {
-				$userName = $u['name'];
+				$userName = $u['name'] . ' ' . $u['surname'];
 			}
 		}
 
