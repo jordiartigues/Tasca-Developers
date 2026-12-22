@@ -10,18 +10,24 @@ class TaskController extends ApplicationController
 
 		$userNames = array();
 		foreach ($user->fetchAll() as $u) {
-			$userNames[$u['id']] = $u['name'];
+			$userNames[$u['id']] = $u['name'] . ' ' . $u['surname'];
 		}
 
 		$categoryNames = array();
+		$categoryColors = array();
 		foreach ($category->fetchAll() as $c) {
 			$categoryNames[$c['id']] = $c['nombre'];
+			$categoryColors[$c['id']] = '#e5e7eb';
+			if (isset($c['color'])) {
+				$categoryColors[$c['id']] = $c['color'];
+			}
 		}
 
 		$this->view->title = 'Tareas';
 		$this->view->tasks = $task->fetchAll();
 		$this->view->userNames = $userNames;
 		$this->view->categoryNames = $categoryNames;
+		$this->view->categoryColors = $categoryColors;
 	}
 
 	public function createAction()
@@ -67,7 +73,7 @@ class TaskController extends ApplicationController
 		$userName = 'Sin usuario';
 		foreach ($user->fetchAll() as $u) {
 			if ($u['id'] == $found->usuario_id) {
-				$userName = $u['name'];
+				$userName = $u['name'] . ' ' . $u['surname'];
 			}
 		}
 

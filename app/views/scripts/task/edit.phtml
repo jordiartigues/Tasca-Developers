@@ -2,52 +2,66 @@
 <?php $users = $this->users; ?>
 <?php $categories = $this->categories; ?>
 
-<h1><?php echo $this->title; ?></h1>
+<a href="<?php echo $this->baseUrl(); ?>/tasks"
+	class="inline-flex items-center gap-1.5 mb-3 px-3 py-1.5 rounded-full bg-white text-xs font-semibold text-gray-900 shadow hover:opacity-80">‹
+	Volver a tareas</a>
 
-<form action="<?php echo $this->baseUrl(); ?>/tasks/update" method="post">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+	<h1 class="text-4xl font-bold text-white drop-shadow-md"><?php echo $this->title; ?></h1>
+</div>
+
+<form action="<?php echo $this->baseUrl(); ?>/tasks/update" method="post"
+	class="bg-white rounded-2xl shadow-md p-7 space-y-5 max-w-2xl">
 
 	<input type="hidden" name="id" value="<?php echo $task->id; ?>">
 
 	<div>
-		<label>Título</label>
-		<input type="text" name="titulo" value="<?php echo htmlspecialchars($task->titulo); ?>" required>
+		<label for="title" class="block mb-2 text-sm font-bold text-gray-900">Título</label>
+		<input id="title" name="titulo" type="text" value="<?php echo htmlspecialchars((string) $task->titulo); ?>"
+			required
+			class="w-full h-11 px-3.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
 	</div>
 
 	<div>
-		<label>Descripción</label>
-		<textarea name="descripcion"><?php echo htmlspecialchars($task->descripcion); ?></textarea>
+		<label for="description" class="block mb-2 text-sm font-bold text-gray-900">Descripción</label>
+		<textarea id="description" name="descripcion"
+			class="w-full px-3.5 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"><?php echo htmlspecialchars((string) $task->descripcion); ?></textarea>
+	</div>
+
+	<div class="grid gap-5 sm:grid-cols-2">
+		<div>
+			<label for="user" class="block mb-2 text-sm font-bold text-gray-900">Usuario</label>
+			<select id="user" name="usuario_id" required
+				class="w-full h-11 px-3.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+				<?php foreach ($users as $user) { ?>
+					<option value="<?php echo $user['id']; ?>" <?php if ($user['id'] == $task->usuario_id) {
+						   echo 'selected';
+					   } ?>>
+						<?php echo htmlspecialchars((string) $user['name']); ?>
+					</option>
+				<?php } ?>
+			</select>
+		</div>
+
+		<div>
+			<label for="category" class="block mb-2 text-sm font-bold text-gray-900">Categoría</label>
+			<select id="category" name="categoria_id" required
+				class="w-full h-11 px-3.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+				<?php foreach ($categories as $category) { ?>
+					<option value="<?php echo $category['id']; ?>" <?php if ($category['id'] == $task->categoria_id) {
+						   echo 'selected';
+					   } ?>>
+						<?php echo htmlspecialchars((string) $category['nombre']); ?>
+					</option>
+				<?php } ?>
+			</select>
+		</div>
 	</div>
 
 	<div>
-		<label>Usuario</label>
-		<select name="usuario_id" required>
-			<?php foreach ($users as $user) { ?>
-				<option value="<?php echo $user['id']; ?>" <?php if ($user['id'] == $task->usuario_id) {
-					   echo 'selected';
-				   } ?>>
-					<?php echo htmlspecialchars((string) $user['name']); ?>
-				</option>
-			<?php } ?>
-		</select>
-	</div>
-
-	<div>
-		<label>Categoría</label>
-		<select name="categoria_id" required>
-			<?php foreach ($categories as $category) { ?>
-				<option value="<?php echo $category['id']; ?>" <?php if ($category['id'] == $task->categoria_id) {
-					   echo 'selected';
-				   } ?>>
-					<?php echo htmlspecialchars((string) $category['nombre']); ?>
-				</option>
-			<?php } ?>
-		</select>
-	</div>
-
-
-	<div>
-		<label>Estado</label>
-		<select name="estado">
+		<label for="status" class="block mb-2 text-sm font-bold text-gray-900">Estado</label>
+		<select id="status" name="estado"
+			class="w-full h-11 px-3.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
 			<option value="pendiente" <?php if ($task->estado == 'pendiente') {
 				echo 'selected';
 			} ?>>Pendiente</option>
@@ -61,17 +75,24 @@
 		</select>
 	</div>
 
-	<div>
-		<label>Hora de inicio</label>
-		<input type="datetime-local" name="hora_inicio" value="<?php echo $task->hora_inicio; ?>">
-	</div>
+	<div class="grid gap-5 sm:grid-cols-2">
+		<div>
+			<label for="start_time" class="block mb-2 text-sm font-bold text-gray-900">Hora de inicio</label>
+			<input id="start_time" name="hora_inicio" type="datetime-local" value="<?php echo $task->hora_inicio; ?>"
+				class="w-full h-11 px-3.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+		</div>
 
-	<div>
-		<label>Hora de fin</label>
-		<input type="datetime-local" name="hora_fin" value="<?php echo $task->hora_fin; ?>">
+		<div>
+			<label for="end_time" class="block mb-2 text-sm font-bold text-gray-900">Hora de fin</label>
+			<input id="end_time" name="hora_fin" type="datetime-local" value="<?php echo $task->hora_fin; ?>"
+				class="w-full h-11 px-3.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+		</div>
 	</div>
-
-	<button type="submit">Guardar cambios</button>
+	<div class="flex justify-end gap-3 pt-2">
+		<a href="<?php echo $this->baseUrl(); ?>/tasks"
+			class="inline-flex items-center h-11 px-5 rounded-lg border border-gray-200 bg-white text-sm font-semibold text-gray-900 hover:opacity-80">Cancelar</a>
+		<button type="submit"
+			class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-gray-900 text-white text-sm font-semibold hover:opacity-80">Guardar
+			cambios</button>
+	</div>
 </form>
-
-<a href="<?php echo $this->baseUrl(); ?>/tasks">Volver a la lista</a>
