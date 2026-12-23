@@ -78,9 +78,11 @@ class TaskController extends ApplicationController
 		}
 
 		$categoryName = 'Sin categoría';
+		$categoryColor = '#e5e7eb';
 		foreach ($category->fetchAll() as $c) {
 			if ($c['id'] == $found->categoria_id) {
 				$categoryName = $c['nombre'];
+				$categoryColor = $c['color'];
 			}
 		}
 
@@ -88,6 +90,7 @@ class TaskController extends ApplicationController
 		$this->view->task = $found;
 		$this->view->userName = $userName;
 		$this->view->categoryName = $categoryName;
+		$this->view->categoryColor = $categoryColor;
 	}
 
 	public function editAction()
