@@ -2,21 +2,31 @@
     {
         "id": 1,
         "titulo": "Diseñar el MER",
-        "descripcion": "Usuario, tarea y categoría",
+        "descripcion": "Crear diagrama entidad relacion de la app \"Developers\"",
         "estado": "acabada",
-        "hora_inicio": "2026-11-24T09:00",
-        "hora_fin": "2026-11-24T11:30",
+        "hora_inicio": "2026-12-07T18:00",
+        "hora_fin": "2026-12-09T17:58",
         "usuario_id": 1,
-        "categoria_id": 1
+        "categoria_id": 2
     },
     {
         "id": 2,
-        "titulo": "Maquetar vistas con Tailwind",
-        "descripcion": "",
+        "titulo": "Revisión furgo",
+        "descripcion": "Llevar la furgo al taller para revisión y cambio de aceite.",
+        "estado": "en_ejecucion",
+        "hora_inicio": "2026-12-22T18:00",
+        "hora_fin": "",
+        "usuario_id": 3,
+        "categoria_id": 6
+    },
+    {
+        "id": 3,
+        "titulo": "Visita a Diseny HUB Barcelona",
+        "descripcion": "Visita al espacio de diseño HUB de barcelona para coger ideas para mi proyecto personal.",
         "estado": "pendiente",
-        "hora_inicio": "2026-11-25T10:00",
+        "hora_inicio": "2027-01-18T12:00",
         "hora_fin": "",
         "usuario_id": 2,
-        "categoria_id": 1
+        "categoria_id": 5
     }
 ]

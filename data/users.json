@@ -1,26 +1,20 @@
 [
     {
         "id": 1,
-        "name": "hola",
-        "surname": "hola",
-        "email": "hola@gmail.com"
+        "name": "Jose ",
+        "surname": "Bermejo",
+        "email": "bermejo@email.com"
     },
     {
         "id": 2,
-        "name": "jordi",
-        "surname": "vidal",
-        "email": "hola@gmail.com"
+        "name": "David",
+        "surname": "Garcia",
+        "email": "garcia@email.com"
     },
     {
         "id": 3,
-        "name": "prueba",
-        "surname": "prueba",
-        "email": "hola@gmail.com"
-    },
-    {
-        "id": 4,
-        "name": "jhj",
-        "surname": "jj",
-        "email": "hola@gmail.com"
+        "name": "Jordi",
+        "surname": "Artigues",
+        "email": "artigues@email.com"
     }
 ]
