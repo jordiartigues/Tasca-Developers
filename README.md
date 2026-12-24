@@ -1,83 +1,89 @@
-# PHP initial Project
-Main structure of php project. Folders / files:
-- **app**
-  - **controllers**
-  - **models**
-  - **views**
-- **config**
-- **lib**
-  - **base**
-- **web**
+# Tasca Developers
 
-### Usage
+A to-do web app built with PHP and the MVC pattern. Tasks are displayed as notes pinned to a cork board, and each task is linked to a user and a category. Data is stored in JSON files, so no database is needed.
 
-The web/index.php is the heart of the system.
-This means that your web applications root folder is the “web” folder.
-
-All requests go through this file and it decides how the routing of the app
-should be.
-You can add additional hooks in this file to add certain routes.
-
-### Project Structure
-
-The root of the project holds a few directories:
-**/app** This is the folder where your magic will happen. Use the views, controllers and models folder for your app code.
-**/config** this folder holds a few configuration files. Currently only the connection to the database.
-**/lib** This is where you should put external libraries and other external files.
-**/lib/base** The library files. Don’t change these :)
-**/web** This folder holds files that are to be “downloaded” from your app. Stylesheets, javascripts and images used. (and more of course)
-
-The system uses a basic MVC structure, with your web app’s files located in the
-“app” folder.
-
-#### app/controllers
-Your application’s controllers should be defined here.
-
-All controller names should end with “Controller”. E.g. TestController.
-All controllers should inherit the library’s “Controller” class.
-However, you should generally just make an ApplicationController, which extends
-the Controller. Then you can defined beforeFilters etc in that, which will get run
-at every request.
-
-#### app/models
-Models handles database interaction etc.
-
-All models should inherit from the Model class, which provides basic functionality.
-The Model class handles basic functionality such as:
-
-Setting up a database connection (using PDO)
-fetchOne(ID)
-save(array) → both update/create
-delete(ID)
-app/views
-Your view files.
-The structure is made so that having a controller named TestController, it looks
-in the app/views/test/ folder for it’s view files.
-
-All view files end with .phtml
-Having an action in the TestController called index, the view file
-app/views/test/index.phtml will be rendered as default.
-
-#### config/routes.php
-Your routes around the system needs to be defined here.
-A route consists of the URL you want to call + the controller#action you want it
-to hit.
-
-An example is:
-$routes = array(
-‘/test’ => ‘test#index’ // this will hit the TestController’s indexAction method.
-);
-
-#### Error handling
-A general error handling has been added.
-
-If a route doesn’t exist, then the error controller is hit.
-If some other exception was thrown, the error controller is hit.
-As default, the error controller just shows the exception occured, so remember
-to style the error controller’s view file (app/views/error/error.phtml)
+<img width="960" height="540" alt="Captura de pantalla 2026-12-24 184146" src="https://github.com/user-attachments/assets/45517fc8-2fd9-4971-972b-dc92474a2be0" />
 
 
-### Utilities
-- [PHP Developers Guide](https://www.php.net/manual/en/index.php).
-- .gitignore file configuration. [See Official Docs](https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files).
-- Git branches. [See Official Docs](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
+## Features
+
+- **Tasks**: full CRUD (list, detail, create, edit and delete). Each task has a title, a description, a status (`Pending`, `In progress` or `Done`), a start and end date, an assigned user and a category.
+- **Users**: full CRUD (`name`, `surname` and `email`).
+- **Categories**: full CRUD.
+- Fixed navigation bar to move between Tasks, Users and Categories. The home page shows the task list.
+- JSON file persistence in the `data/` folder, with demo data included.
+- The interface texts are in Spanish.
+
+## Tech stack
+
+- PHP, following the MVC pattern
+- JSON files for persistence
+- Tailwind CSS (loaded from the CDN)
+- Based on the [IT-Academy-BCN/phpInitialDemo](https://github.com) framework
+
+## Getting started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/jordiartigues/Tasca-Developers
+```
+
+You need PHP installed (or XAMPP, which includes it). There are two ways to run the app.
+
+### Option 1: PHP built-in server (from VS Code terminal)
+
+1. Open the project root folder in Visual Studio Code.
+2. Open the integrated terminal and start PHP's built-in server pointing to `web/` as the document root:
+
+```bash
+php -S localhost:8000 -t web
+```
+
+3. Open [http://localhost:8000](http://localhost:8000) in your browser.
+
+### Option 2: XAMPP
+
+1. Copy the project folder into the `htdocs` folder of XAMPP (for example `C:\xampp\htdocs`).
+2. Start Apache from the XAMPP control panel.
+3. Open `http://localhost/<path-to-project>/web` in your browser, where `<path-to-project>` is the folder where you saved the project.
+
+## Project structure
+
+```text
+.
+├── app/
+│   ├── controllers/      # TaskController, UserController, CategoryController
+│   ├── models/           # Models that read and write the JSON files
+│   └── views/
+│       ├── layouts/      # layout.phtml: page shell and navigation bar
+│       └── scripts/
+│           ├── task/     # index, show, create and edit views
+│           ├── user/     # user views
+│           └── category/ # category views
+├── config/
+│   └── routes.php        # Route definitions
+├── data/                 # tasks.json, users.json and categories.json
+├── lib/
+│   └── base/             # Base framework files from phpInitialDemo
+└── web/                  # Public entry point (index.php)
+```
+
+## Team
+
+- Jordi Artigues ([@jordiartigues](https://github.com/jordiartigues))
+- David Garcia ([@dagares-dev](https://github.com/dagares-dev))
+- Jose Bermejo ([@JoseBermejo-N](https://github.com/JoseBermejo-N))
+
+Each team member built one of the three modules (tasks, users and categories), and then we joined them and styled the app together.
+
+## Git workflow
+
+We followed a Gitflow approach:
+
+- `main`: stable version.
+- `dev`: integration branch where all completed work is merged.
+- `feature/*`: one short-lived branch per feature (for example `feature/tasks-create`), created from `dev` and merged back with a pull request.
+
+Commit messages follow the Conventional Commits format, for example `feat(tasks): create task` or `style(tasks): style task detail view with tailwind`.
+
